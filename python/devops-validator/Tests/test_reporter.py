@@ -11,10 +11,10 @@ class TestCalculateSummary(unittest.TestCase):
         }
         result = calculate_summary(results)
         expected = {
-            "Total": 3,
-            "Passed": 3,
-            "Failed": 0,
-            "Success Rate": 100.0,
+            "total": 3,
+            "passed": 3,
+            "failed": 0,
+            "success Rate": 100.0,
         }
         self.assertEqual(result, expected)
 
@@ -26,10 +26,10 @@ class TestCalculateSummary(unittest.TestCase):
         }
         result = calculate_summary(results)
         expected = {
-            "Total": 3,
-            "Passed": 0,
-            "Failed": 3,
-            "Success Rate": 0.0,
+            "total": 3,
+            "passed": 0,
+            "failed": 3,
+            "success Rate": 0.0,
         }
         self.assertEqual(result, expected)
 
@@ -41,10 +41,10 @@ class TestCalculateSummary(unittest.TestCase):
         }
         result = calculate_summary(results)
         expected = {
-            "Total": 3,
-            "Passed": 2,
-            "Failed": 1,
-            "Success Rate": 66.66666666666666,
+            "total": 3,
+            "passed": 2,
+            "failed": 1,
+            "success Rate": 66.66666666666666,
         }
         self.assertEqual(result, expected)
 
@@ -52,10 +52,10 @@ class TestCalculateSummary(unittest.TestCase):
         results = {}
         result = calculate_summary(results)
         expected = {
-            "Total": 0,
-            "Passed": 0,
-            "Failed": 0,
-            "Success Rate": 0.0,
+            "total": 0,
+            "passed": 0,
+            "failed": 0,
+            "success Rate": 0.0,
         }
         self.assertEqual(result, expected)
 
@@ -67,10 +67,10 @@ class TestCalculateSummary(unittest.TestCase):
         }
         result = calculate_summary(results)
         expected = {
-            "Total": 3,
-            "Passed": 1,
-            "Failed": 2,
-            "Success Rate": 33.33333333333333,
+            "total": 3,
+            "passed": 1,
+            "failed": 2,
+            "success Rate": 33.33333333333333,
         }
         self.assertEqual(result, expected)
 

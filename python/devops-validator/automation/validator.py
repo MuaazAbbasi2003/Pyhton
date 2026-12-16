@@ -1,8 +1,9 @@
 import sys
 
 from .executer import run_command
+from .models import CommandResult
 
-TOOLS = {
+TOOLS: dict[str, list[str]] = {
     "Python":     [sys.executable, "--version"],
     "Git":        ["git", "--version"],
     "Docker":     ["docker", "--version"],
@@ -11,7 +12,7 @@ TOOLS = {
     "AWS CLI":    ["aws", "--version"],
 }
 
-def validate_tool():
+def validate_tool()->dict[str, CommandResult]:
     results= {}
 
     for key, value in TOOLS.items():

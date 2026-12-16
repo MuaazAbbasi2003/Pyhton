@@ -1,6 +1,11 @@
+from .models import CommandResult
 
-
-def returnable(success, output, returncode, error):
+def returnable(
+    success: bool,
+    output: str,
+    returncode: int | None,
+    error: str,
+) -> CommandResult:
     return {
         "success": success ,
         "output": output,

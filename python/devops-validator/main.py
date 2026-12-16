@@ -8,18 +8,18 @@ from automation import (
 )
 
 
-def main():
+def main() -> int:
     results = validate_tool()
     print_report(results)
 
     summary = calculate_summary(results)
     print_summary(summary)
 
-    if summary["Total"] == 0:
+    if summary["total"] == 0:
         print("No validation checks were run.")
         return 1
 
-    return 0 if summary["Failed"] == 0 else 1
+    return 0 if summary["failed"] == 0 else 1
 
 
 if __name__ == "__main__":
