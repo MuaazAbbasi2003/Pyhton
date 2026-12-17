@@ -1,6 +1,6 @@
 from .models import CommandResult
 
-def returnable(
+def build_command_result(
     success: bool,
     output: str,
     returncode: int | None,

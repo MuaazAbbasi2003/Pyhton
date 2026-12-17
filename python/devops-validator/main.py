@@ -4,12 +4,12 @@ from automation import (
     calculate_summary,
     print_report,
     print_summary,
-    validate_tool,
+    validate_tools,
 )
 
 
 def main() -> int:
-    results = validate_tool()
+    results = validate_tools()
     print_report(results)
 
     summary = calculate_summary(results)

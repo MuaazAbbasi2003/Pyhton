@@ -1,6 +1,6 @@
 import sys
 
-from .executer import run_command
+from .executor import run_command
 from .models import CommandResult
 
 TOOLS: dict[str, list[str]] = {
@@ -12,7 +12,7 @@ TOOLS: dict[str, list[str]] = {
     "AWS CLI":    ["aws", "--version"],
 }
 
-def validate_tool()->dict[str, CommandResult]:
+def validate_tools()->dict[str, CommandResult]:
     results= {}
 
     for key, value in TOOLS.items():

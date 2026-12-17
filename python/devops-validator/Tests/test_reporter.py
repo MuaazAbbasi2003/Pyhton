@@ -1,4 +1,5 @@
 import unittest
+
 from automation.reporter import calculate_summary
 
 
@@ -14,7 +15,7 @@ class TestCalculateSummary(unittest.TestCase):
             "total": 3,
             "passed": 3,
             "failed": 0,
-            "success Rate": 100.0,
+            "success_rate": 100.0,
         }
         self.assertEqual(result, expected)
 
@@ -29,7 +30,7 @@ class TestCalculateSummary(unittest.TestCase):
             "total": 3,
             "passed": 0,
             "failed": 3,
-            "success Rate": 0.0,
+            "success_rate": 0.0,
         }
         self.assertEqual(result, expected)
 
@@ -44,7 +45,7 @@ class TestCalculateSummary(unittest.TestCase):
             "total": 3,
             "passed": 2,
             "failed": 1,
-            "success Rate": 66.66666666666666,
+            "success_rate": 66.66666666666666,
         }
         self.assertEqual(result, expected)
 
@@ -55,7 +56,7 @@ class TestCalculateSummary(unittest.TestCase):
             "total": 0,
             "passed": 0,
             "failed": 0,
-            "success Rate": 0.0,
+            "success_rate": 0.0,
         }
         self.assertEqual(result, expected)
 
@@ -70,7 +71,7 @@ class TestCalculateSummary(unittest.TestCase):
             "total": 3,
             "passed": 1,
             "failed": 2,
-            "success Rate": 33.33333333333333,
+            "success_rate": 33.33333333333333,
         }
         self.assertEqual(result, expected)
 

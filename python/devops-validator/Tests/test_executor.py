@@ -1,12 +1,12 @@
 import subprocess
 import unittest
-from unittest.mock import patch, Mock
+from unittest.mock import Mock, patch
 
 from automation import run_command
 
 
 class TestRunCommand(unittest.TestCase):
-    @patch("automation.executer.subprocess.run")
+    @patch("automation.executor.subprocess.run")
     def test_run_command_success(self, mock_subprocess_run):
         fake_result = Mock()
         fake_result.returncode = 0
@@ -28,7 +28,7 @@ class TestRunCommand(unittest.TestCase):
         self.assertEqual(result["output"], "Docker version 27.0.0, build abc123")
         self.assertEqual(result["error"], "")
 
-    @patch("automation.executer.subprocess.run")
+    @patch("automation.executor.subprocess.run")
     def test_failed_command(self, mock_subprocess_run):
         fake_result = Mock()
         fake_result.returncode = 1
@@ -43,7 +43,7 @@ class TestRunCommand(unittest.TestCase):
         self.assertEqual(result["output"], "")
         self.assertEqual(result["error"], "docker: unknown flag: --bad")
 
-    @patch("automation.executer.subprocess.run")
+    @patch("automation.executor.subprocess.run")
     def test_missing_executable(self, mock_subprocess_run):
         mock_subprocess_run.side_effect = FileNotFoundError(
             "No such file or directory: 'docker'"
@@ -52,11 +52,11 @@ class TestRunCommand(unittest.TestCase):
         result = run_command(["docker", "--version"])
 
         self.assertFalse(result["success"])
-        self.assertIsNone(result["returncode"])   # or adjust to your implementation
+        self.assertIsNone(result["returncode"])
         self.assertEqual(result["output"], "")
         self.assertIn("No such file or directory", result["error"])
 
-    @patch("automation.executer.subprocess.run")
+    @patch("automation.executor.subprocess.run")
     def test_timeout(self, mock_subprocess_run):
         mock_subprocess_run.side_effect = subprocess.TimeoutExpired(
             cmd=["docker", "--version"], timeout=10
@@ -65,24 +65,23 @@ class TestRunCommand(unittest.TestCase):
         result = run_command(["docker", "--version"])
 
         self.assertFalse(result["success"])
-        self.assertIsNone(result["returncode"])   # or adjust to your implementation
+        self.assertIsNone(result["returncode"])
         self.assertEqual(result["output"], "")
         self.assertIn("timed out", result["error"].lower())
 
-    @patch("automation.executer.subprocess.run")
+    @patch("automation.executor.subprocess.run")
     def test_os_error(self, mock_subprocess_run):
         mock_subprocess_run.side_effect = OSError("Permission denied")
 
         result = run_command(["docker", "--version"])
 
         self.assertFalse(result["success"])
-        self.assertIsNone(result["returncode"])   # or adjust to your implementation
+        self.assertIsNone(result["returncode"])
         self.assertEqual(result["output"], "")
         self.assertIn("Permission denied", result["error"])
 
-    @patch("automation.executer.subprocess.run")
+    @patch("automation.executor.subprocess.run")
     def test_custom_timeout(self, mock_subprocess_run):
-        # Verify a custom timeout argument is passed through to subprocess.run
         fake_result = Mock()
         fake_result.returncode = 0
         fake_result.stdout = "ok\n"
