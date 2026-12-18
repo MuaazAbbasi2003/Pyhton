@@ -4,11 +4,14 @@ from automation import (
     calculate_summary,
     print_report,
     print_summary,
+    setup_logging,
     validate_tools,
 )
 
 
 def main() -> int:
+    setup_logging()
+
     results = validate_tools()
     print_report(results)
 

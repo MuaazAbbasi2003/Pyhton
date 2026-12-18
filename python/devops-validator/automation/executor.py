@@ -3,6 +3,9 @@ import subprocess
 from .models import CommandResult
 from .result_builder import build_command_result
 
+import logging
+
+
 
 def run_command(command: list[str], timeout: float | None = 10) -> CommandResult:
     """Execute an external command and capture its result.
@@ -26,6 +29,8 @@ Note:
     exceptions are handled and reported through the
     returned result.
 """
+    logger = logging.getLogger(__name__)
+    logger.debug("Executing command: %s", command)
     try:
         result = subprocess.run(
             command,
@@ -34,6 +39,14 @@ Note:
             text=True,
             timeout=timeout,
         )
+        if result.returncode == 0:
+            logger.debug("Command completed successfully: %s", command)
+        else:
+            logger.warning(
+                "Command failed: %s (rc=%s)",
+                command,
+                result.returncode,
+            )
         return build_command_result(
             success=result.returncode == 0,
             output=result.stdout.strip(),
@@ -41,14 +54,17 @@ Note:
             error=result.stderr.strip(),
         )
     except subprocess.TimeoutExpired as e:
+        logger.warning("Command timed out after %ss: %s", timeout, command)
         return build_command_result(
             success=False, output="", returncode=None, error=f"Timer ran out {e}"
         )
     except FileNotFoundError as e:
+        logger.warning("Command not found: %s (%s)", command, e)
         return build_command_result(
             success=False, output="", returncode=None, error=f"Command not found: {e}"
         )
     except OSError as e:
+        logger.error("OS error running %s: %s", command, e)
         return build_command_result(
             success=False, output="", returncode=None, error=str(e)
         )
