@@ -3,7 +3,7 @@ from logging.handlers import RotatingFileHandler
 from pathlib import Path
 
 
-def setup_logging() -> None:
+def setup_logging(verbose: bool = False) -> None:
     log_dir = Path("logs")
     log_dir.mkdir(parents=True, exist_ok=True)
 
@@ -20,7 +20,7 @@ def setup_logging() -> None:
 
 
     console = logging.StreamHandler()
-    console.setLevel(logging.INFO)
+    console.setLevel(logging.DEBUG if verbose else logging.INFO)
     console.setFormatter(formatter)
 
 
