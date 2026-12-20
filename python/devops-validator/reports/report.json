@@ -1,0 +1,48 @@
+{
+  "application": "DevOps Environment Validator",
+  "timestamp": "2026-12-18T17:26:51.304277+00:00",
+  "summary": {
+    "total": 6,
+    "passed": 5,
+    "failed": 1,
+    "success_rate": 83.33333333333334
+  },
+  "results": {
+    "python": {
+      "success": true,
+      "output": "Python 3.13.2",
+      "error": "",
+      "returncode": 0
+    },
+    "git": {
+      "success": true,
+      "output": "git version 2.50.1.windows.1",
+      "error": "",
+      "returncode": 0
+    },
+    "docker": {
+      "success": true,
+      "output": "Docker version 29.5.2, build 79eb04c",
+      "error": "",
+      "returncode": 0
+    },
+    "terraform": {
+      "success": false,
+      "output": "",
+      "error": "Command not found: [WinError 2] The system cannot find the file specified",
+      "returncode": null
+    },
+    "kubectl": {
+      "success": true,
+      "output": "Client Version: v1.34.1\nKustomize Version: v5.7.1",
+      "error": "",
+      "returncode": 0
+    },
+    "aws": {
+      "success": true,
+      "output": "aws-cli/2.43.3 Python/3.14.10 Windows/11 script-exe/AMD64",
+      "error": "",
+      "returncode": 0
+    }
+  }
+}
